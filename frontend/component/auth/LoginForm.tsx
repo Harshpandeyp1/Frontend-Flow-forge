@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 
 import { loginUser } from "@/services/auth.service";
-
+import { useAuth } from "@/hooks/useAuth";
 export default function LoginForm() {
   const router = useRouter();
 
