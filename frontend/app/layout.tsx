@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
+
 import { Geist, Geist_Mono } from "next/font/google";
+
 import "./globals.css";
+
+import AuthProviderWrapper from "@/component/auth/AuthProviderWrapper";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,11 +16,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Website metadata for browser tabs and search engines.
 export const metadata: Metadata = {
   title: "FlowForge | Intelligent Workflow Orchestration",
-  description:
-    "Design, execute, and monitor intelligent workflows with FlowForge.",
+  description: "Design, automate and monitor intelligent workflows.",
 };
 
 export default function RootLayout({
@@ -24,12 +26,21 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-    >
-      <body>{children}</body>
+    <html lang="en">
+
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+
+        {/* Makes authentication available across the application. */}
+        <AuthProviderWrapper>
+          {children}
+        </AuthProviderWrapper>
+
+      </body>
+
     </html>
   );
 }

@@ -1,32 +1,79 @@
-import Link from "next/link";
-import { Workflow } from "lucide-react";
+"use client";
 
-export default function DashboardPage() {
+import ProtectedRoute from "@/component/auth/ProtectedRoute";
+
+import { useAuth } from "@/hooks/useAuth";
+
+function DashboardContent() {
+
+  // Get current user and logout function from global context.
+  const { user, logout } = useAuth();
+
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#080914] px-5">
+    <main className="min-h-screen bg-[#080914] px-8 py-12 text-white">
 
-      <div className="text-center">
+      <div className="mx-auto max-w-5xl">
 
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-600">
-          <Workflow size={32} className="text-white" />
+        <div className="flex items-center justify-between">
+
+          <div>
+
+            <h1 className="text-3xl font-bold">
+              Welcome, {user?.name}
+            </h1>
+
+            <p className="mt-2 text-gray-400">
+              Your FlowForge workspace is ready.
+            </p>
+
+          </div>
+
+          <button
+            onClick={logout}
+            className="rounded-lg border border-red-500/30 px-5 py-2 text-sm text-red-400 transition hover:bg-red-500/10"
+          >
+            Logout
+          </button>
+
         </div>
 
-        <h1 className="mt-6 text-3xl font-bold text-white">
-          Welcome to FlowForge
-        </h1>
+        <div className="mt-12 rounded-2xl border border-white/10 bg-white/5 p-8">
 
-        <p className="mt-3 text-gray-400">
-          Your dashboard is under construction.
-        </p>
+          <h2 className="text-xl font-semibold">
+            Account Information
+          </h2>
 
-        <Link
-          href="/"
-          className="mt-7 inline-flex rounded-xl bg-violet-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-violet-500"
-        >
-          Back to Home
-        </Link>
+          <div className="mt-6 space-y-4 text-gray-300">
+
+            <p>
+              Name: {user?.name}
+            </p>
+
+            <p>
+              Email: {user?.email}
+            </p>
+
+            <p>
+              User ID: {user?.userId}
+            </p>
+
+          </div>
+
+        </div>
 
       </div>
+
     </main>
   );
+}
+
+export default function DashboardPage() {
+
+  // Only authenticated users can view DashboardContent.
+  return (
+    <ProtectedRoute>
+      <DashboardContent />
+    </ProtectedRoute>
+  );
+
 }
