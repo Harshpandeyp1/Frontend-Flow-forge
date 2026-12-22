@@ -23,16 +23,39 @@ export async function loginUser(data: LoginRequest) {
     "/api/auth/login",
     data
   );
-
   const authData = response.data.data;
 
-  // Keep the access token in memory for subsequent API requests.
+  // Store the short-lived access token in memory.
   setAccessToken(authData.accessToken);
 
   return authData;
 }
 
-// Clear the frontend's in-memory access token.
+// Restore authentication using the HttpOnly refresh cookie.
+export async function restoreSession() {
+  const response = await api.post<ApiResponse<AuthResponse>>(
+    "/api/auth/refresh"
+  );
+
+  const authData = response.data.data;
+
+  // Store the newly generated access token.
+  setAccessToken(authData.accessToken);
+
+  return authData;
+}
+
+// Logout and revoke the refresh token on the backend.
+export async function logoutUser() {
+  try {
+    await api.post("/api/auth/logout");
+  } finally {
+    // Clear the access token even if the API request fails.
+    setAccessToken(null);
+  }
+}
+
+// Clear only the frontend's in-memory access token.
 export function clearAuthSession() {
   setAccessToken(null);
 }
