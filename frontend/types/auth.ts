@@ -11,19 +11,19 @@ export interface LoginRequest {
   password: string;
 }
 
-// Response returned by the Spring Boot authentication API.
+// Response returned by Spring Boot.
+// Refresh token is intentionally excluded because it is now
+// stored in an HttpOnly cookie.
 export interface AuthResponse {
   accessToken: string;
-  refreshToken: string;
   tokenType: string;
   expiresIn: number;
-  refreshTokenExpiresIn: number;
   userId: number;
   name: string;
   email: string;
 }
 
-// Generic structure of our backend API responses.
+// Generic structure of backend API responses.
 export interface ApiResponse<T> {
   success: boolean;
   message: string;
