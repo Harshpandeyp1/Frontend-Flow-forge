@@ -1,16 +1,19 @@
 import AuthShell from "@/component/auth/AuthShell";
 import RegisterForm from "@/component/auth/RegisterForm";
+import GuestRoute from "@/component/auth/GuestRoute";
 
 export default function RegisterPage() {
   return (
-    <AuthShell
-      title="Create your account"
-      description="Start designing and orchestrating intelligent workflows."
-      footerText="Already have an account?"
-      footerLinkText="Log in"
-      footerLink="/login"
-    >
-      <RegisterForm />
-    </AuthShell>
+    <GuestRoute>
+      <AuthShell
+        title="Create your account"
+        description="Start building intelligent workflows with FlowForge."
+        footerText="Already have an account?"
+        footerLinkText="Sign in"
+        footerLink="/login"
+      >
+        <RegisterForm />
+      </AuthShell>
+    </GuestRoute>
   );
 }
