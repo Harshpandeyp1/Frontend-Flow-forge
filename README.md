@@ -1,6 +1,6 @@
 # FlowForge Frontend
 
-Interactive visual orchestration UI for the [FlowForge](https://github.com/Harshpandeyp1/Flow-Forge) distributed DAG-based workflow engine. It is designed for DAG authoring, execution monitoring, task log/DLQ inspection, and role-aware controls.
+Interactive visual orchestration UI for the [FlowForge](https://github.com/Harshpandeyp1/Flow-Forge) distributed DAG-based workflow engine. Built for DAG authoring, real-time execution monitoring, task log/DLQ inspection, and role-aware controls.
 
 ## Core Capabilities
 
