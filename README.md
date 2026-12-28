@@ -26,7 +26,7 @@ Interactive visual orchestration UI for the [FlowForge](https://github.com/Harsh
 1. **Authoring & Validation:** Build or generate a DAG and run client-side cycle checks before submitting to the REST API.
 2. **Submission & Subscription:** Persist the workflow to receive an `executionId`, then open a scoped WebSocket or SSE stream.
 3. **State Updates:** Apply incoming task events to normalized state keyed by node ID so only affected nodes re-render.
-4. **Inspection & Recovery:** Open the node drawer to review logs, latency, `traceId`, retries, and retry/DLQ actions.
+4. **Inspection & Recovery:** Open the node drawer to review logs, latency, `traceId`, retries, and retry/DLQ actions..
 
 ## Project Structure
 
