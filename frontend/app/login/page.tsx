@@ -8,6 +8,9 @@ export default function LoginPage() {
       <AuthShell
         title="Welcome back"
         description="Sign in to continue to FlowForge."
+        footerText="Don't have an account?"
+        footerLinkText="Create account"
+        footerLink="/register"
       >
         <LoginForm />
       </AuthShell>
