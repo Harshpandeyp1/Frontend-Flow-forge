@@ -1,4 +1,4 @@
-import { api, setAccessToken } from "./api";
+import { api, refreshSession, setAccessToken } from "./api";
 
 import type {
   ApiResponse,
@@ -31,18 +31,9 @@ export async function loginUser(data: LoginRequest) {
   return authData;
 }
 
-// Restore authentication using the HttpOnly refresh cookie.
+// Restore authentication using the shared HttpOnly refresh cookie request.
 export async function restoreSession() {
-  const response = await api.post<ApiResponse<AuthResponse>>(
-    "/api/auth/refresh"
-  );
-
-  const authData = response.data.data;
-
-  // Store the newly generated access token.
-  setAccessToken(authData.accessToken);
-
-  return authData;
+  return refreshSession();
 }
 
 // Logout and revoke the refresh token on the backend.

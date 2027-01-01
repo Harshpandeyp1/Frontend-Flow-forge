@@ -3,6 +3,8 @@ import axios, {
   InternalAxiosRequestConfig,
 } from "axios";
 
+import type { ApiResponse, AuthResponse } from "@/types/auth";
+
 // Custom property to track whether a request has already been retried.
 interface RetryableRequest extends InternalAxiosRequestConfig {
   _retry?: boolean;
@@ -30,6 +32,13 @@ export function getAccessToken() {
   return accessToken;
 }
 
+// Optional callback so AuthContext clears user state if a background refresh fails.
+let onAuthFailure: (() => void) | null = null;
+
+export function setOnAuthFailure(handler: (() => void) | null) {
+  onAuthFailure = handler;
+}
+
 // Attach the access token before every protected API request.
 api.interceptors.request.use((config) => {
   if (accessToken) {
@@ -39,8 +48,45 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Shared promise prevents multiple simultaneous refresh requests.
-let refreshPromise: Promise<string | null> | null = null;
+// Shared promise prevents multiple simultaneous refresh requests (e.g. Strict Mode or parallel 401s).
+let refreshPromise: Promise<AuthResponse> | null = null;
+
+async function performRefresh(attempt = 0): Promise<AuthResponse> {
+  try {
+    const response = await api.post<ApiResponse<AuthResponse>>(
+      "/api/auth/refresh"
+    );
+
+    const authData = response.data.data;
+    setAccessToken(authData.accessToken);
+
+    return authData;
+  } catch (error) {
+    // If another tab just rotated the cookie, retry once after the Set-Cookie header settles.
+    if (
+      axios.isAxiosError(error) &&
+      error.response?.status === 409 &&
+      attempt === 0
+    ) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      return performRefresh(1);
+    }
+
+    setAccessToken(null);
+    throw error;
+  }
+}
+
+// Single shared entry point for both session restoration and 401 token refresh.
+export function refreshSession(): Promise<AuthResponse> {
+  if (!refreshPromise) {
+    refreshPromise = performRefresh().finally(() => {
+      refreshPromise = null;
+    });
+  }
+
+  return refreshPromise;
+}
 
 // Endpoints that should never trigger automatic token refresh.
 function isAuthEndpoint(url?: string) {
@@ -74,37 +120,16 @@ api.interceptors.response.use(
     // Mark this request so it cannot enter an infinite retry loop.
     originalRequest._retry = true;
 
-    // If refresh is already running, other requests wait for it.
-    if (!refreshPromise) {
-      refreshPromise = api
-        .post("/api/auth/refresh")
-        .then((response) => {
-          const newAccessToken = response.data.data.accessToken;
+    try {
+      const authData = await refreshSession();
 
-          setAccessToken(newAccessToken);
+      // Attach the new access token and retry the original request.
+      originalRequest.headers.Authorization = `Bearer ${authData.accessToken}`;
 
-          return newAccessToken as string;
-        })
-        .catch(() => {
-          setAccessToken(null);
-
-          return null;
-        })
-        .finally(() => {
-          refreshPromise = null;
-        });
-    }
-
-    const newAccessToken = await refreshPromise;
-
-    // Refresh failed. Do not retry the original request.
-    if (!newAccessToken) {
+      return api(originalRequest);
+    } catch {
+      onAuthFailure?.();
       return Promise.reject(error);
     }
-
-    // Attach the new access token and retry the original request.
-    originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-
-    return api(originalRequest);
   }
 );
