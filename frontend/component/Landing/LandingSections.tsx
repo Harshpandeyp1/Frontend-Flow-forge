@@ -80,7 +80,7 @@ export default function LandingSections() {
     <>
       <section
         id="features"
-        className="border-y border-white/[0.06] px-6 py-24"
+        className="border-y border-white/[0.06] bg-white/[0.012] px-5 py-20 sm:px-6 sm:py-24"
       >
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-2xl text-center">
@@ -199,23 +199,67 @@ export default function LandingSections() {
       </section>
 
       <section className="px-6 pb-24 pt-6">
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-violet-500/20 bg-violet-600 px-6 py-14 text-center shadow-2xl shadow-violet-950/30 sm:px-12">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 overflow-hidden rounded-3xl border border-violet-400/20 bg-violet-600 px-6 py-12 shadow-2xl shadow-violet-950/30 sm:px-10 lg:grid-cols-[1.15fr_0.85fr] lg:px-12">
           <div className="absolute -left-20 -top-28 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
-          <div className="relative">
+          <div className="relative text-center lg:text-left">
             <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Ready to automate your next workflow?
             </h2>
-            <p className="mx-auto mt-4 max-w-xl leading-7 text-violet-100">
+            <p className="mx-auto mt-4 max-w-xl leading-7 text-violet-100 lg:mx-0">
               Create your workspace and start building without waiting on
               engineering or infrastructure.
             </p>
             <Link
               href="/register"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-semibold text-violet-700 transition hover:-translate-y-0.5 hover:bg-violet-50"
+              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 font-semibold text-violet-700 shadow-lg shadow-violet-950/10 transition hover:-translate-y-0.5 hover:bg-violet-50"
             >
               Get started free
               <ArrowRight size={18} />
             </Link>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-sm" aria-label="Workflow automation illustration">
+            <div className="absolute inset-8 rounded-full bg-white/20 blur-3xl" />
+            <svg
+              viewBox="0 0 420 260"
+              role="img"
+              aria-label="Connected automation workflow"
+              className="relative h-auto w-full drop-shadow-2xl"
+            >
+              <rect x="18" y="22" width="384" height="216" rx="24" fill="#15162A" fillOpacity="0.72" stroke="white" strokeOpacity="0.16" />
+              <rect x="18" y="22" width="384" height="44" rx="24" fill="white" fillOpacity="0.08" />
+              <circle cx="42" cy="44" r="5" fill="#F87171" />
+              <circle cx="58" cy="44" r="5" fill="#FBBF24" />
+              <circle cx="74" cy="44" r="5" fill="#34D399" />
+              <rect x="142" y="36" width="136" height="16" rx="8" fill="white" fillOpacity="0.12" />
+
+              <path d="M118 126H302" stroke="#C4B5FD" strokeWidth="4" strokeDasharray="8 10" />
+              <path d="M210 126V176H302" stroke="#C4B5FD" strokeWidth="4" strokeDasharray="8 10" fill="none" />
+
+              <g>
+                <rect x="56" y="96" width="124" height="60" rx="14" fill="#6D28D9" />
+                <circle cx="82" cy="126" r="14" fill="white" fillOpacity="0.16" />
+                <path d="M77 126l4 4 8-9" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                <rect x="104" y="112" width="54" height="8" rx="4" fill="white" fillOpacity="0.9" />
+                <rect x="104" y="130" width="38" height="6" rx="3" fill="white" fillOpacity="0.42" />
+              </g>
+
+              <g>
+                <rect x="240" y="96" width="124" height="60" rx="14" fill="white" fillOpacity="0.14" stroke="white" strokeOpacity="0.22" />
+                <circle cx="266" cy="126" r="14" fill="#A78BFA" fillOpacity="0.3" />
+                <path d="M260 126h12M266 120v12" stroke="#DDD6FE" strokeWidth="3" strokeLinecap="round" />
+                <rect x="288" y="112" width="54" height="8" rx="4" fill="white" fillOpacity="0.9" />
+                <rect x="288" y="130" width="38" height="6" rx="3" fill="white" fillOpacity="0.42" />
+              </g>
+
+              <g>
+                <rect x="240" y="176" width="124" height="44" rx="12" fill="#10B981" fillOpacity="0.24" stroke="#34D399" strokeOpacity="0.55" />
+                <circle cx="266" cy="198" r="10" fill="#34D399" />
+                <path d="M261 198l3 3 7-8" fill="none" stroke="#062E24" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                <rect x="288" y="190" width="54" height="7" rx="3.5" fill="white" fillOpacity="0.8" />
+                <rect x="288" y="205" width="34" height="5" rx="2.5" fill="white" fillOpacity="0.38" />
+              </g>
+            </svg>
           </div>
         </div>
       </section>

@@ -70,7 +70,7 @@ export default function WorkflowPreview() {
       {/* Background glow */}
       <div className="absolute inset-0 rounded-full bg-violet-600/20 blur-[100px]" />
 
-      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#101222] shadow-2xl shadow-violet-950/30">
+      <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#101222]/95 shadow-2xl shadow-violet-950/40 ring-1 ring-white/[0.03]">
 
         {/* Window header */}
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">

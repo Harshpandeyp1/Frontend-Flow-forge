@@ -3,8 +3,8 @@ import { Workflow, ArrowUpRight } from "lucide-react";
 
 export default function Navbar() {
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-white/10 bg-[#080914]/80 backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+    <header className="fixed top-0 z-50 w-full border-b border-white/[0.07] bg-[#080914]/85 backdrop-blur-xl">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 lg:px-8">
 
         {/* FlowForge branding */}
         <Link href="/" className="flex items-center gap-2.5">

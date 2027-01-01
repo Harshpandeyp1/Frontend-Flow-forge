@@ -4,10 +4,11 @@ import WorkflowPreview from "./WorkflowPreview";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden px-6 pb-24 pt-36">
+    <section className="relative overflow-hidden px-5 pb-24 pt-32 sm:pt-36">
 
       {/* Decorative background gradients */}
       <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-violet-700/10 blur-[140px]" />
+      <div className="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:linear-gradient(rgba(255,255,255,.35)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.35)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent_75%)]" />
 
       <div className="relative mx-auto max-w-7xl">
 

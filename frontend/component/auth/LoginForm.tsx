@@ -6,8 +6,10 @@ import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 
 import { loginUser } from "@/services/auth.service";
 import { useAuth } from "@/hooks/useAuth";
+
 export default function LoginForm() {
   const router = useRouter();
+  const { login } = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -23,7 +25,9 @@ export default function LoginForm() {
 
     try {
       // Send credentials to the Spring Boot login endpoint.
-      await loginUser({ email, password });
+      const authData = await loginUser({ email, password });
+
+      login(authData);
 
       router.push("/dashboard");
     } catch (err: unknown) {
